@@ -70,6 +70,21 @@
                 android:resource="@xml/accessibility_config" />
         </service>
 
+        <!-- Bildirim panelindeki hızlı ayar kutucuğu: takibi tek dokunuşla açıp kapatır -->
+        <service
+            android:name=".TrackingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile"
+            android:label="Konum Wi-Fi"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="false" />
+        </service>
+
         <!-- Shizuku ile mobil veriyi gerçekten açıp kapatmak için (isteğe bağlı) -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

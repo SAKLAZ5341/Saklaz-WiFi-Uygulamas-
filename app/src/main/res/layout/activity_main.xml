@@ -94,6 +94,13 @@
             android:layout_marginTop="6dp"
             android:text="Gönder'e kendisi bassın (Erişilebilirlik açıksa)" />
 
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/weekdaysOnly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Mesajları yalnızca hafta içi gönder (Pazartesi-Cuma)" />
+
         <TextView
             style="@style/Hint"
             android:text="Telefon kilitliyken WhatsApp açılamaz. O zaman mesaj bekletilir ve kilidi açtığınızda kendiliğinden gider; ayrıca tek dokunuşla göndermek için bildirim gelir." />

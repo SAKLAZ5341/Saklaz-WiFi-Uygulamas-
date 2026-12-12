@@ -48,6 +48,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean(KEY_AUTO_SEND, true)
         set(v) = prefs.edit().putBoolean(KEY_AUTO_SEND, v).apply()
 
+    /** Varış / çıkış mesajları yalnızca hafta içi (Pazartesi-Cuma) gönderilsin mi? */
+    var weekdaysOnly: Boolean
+        get() = prefs.getBoolean(KEY_WEEKDAYS_ONLY, false)
+        set(v) = prefs.edit().putBoolean(KEY_WEEKDAYS_ONLY, v).apply()
+
     /** Uygulama genel olarak açık mı? */
     var active: Boolean
         get() = prefs.getBoolean(KEY_ACTIVE, true)
@@ -80,6 +85,7 @@ class Settings(context: Context) {
         private const val KEY_CONTACT_NAME = "contact_name"
         private const val KEY_AUTO_SEND = "auto_send"
         private const val KEY_ACTIVE = "active"
+        private const val KEY_WEEKDAYS_ONLY = "weekdays_only"
         private const val KEY_CONTROL_WIFI = "control_wifi"
         private const val KEY_CONTROL_DATA = "control_data"
 

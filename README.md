@@ -33,6 +33,11 @@ Bundan sonra uygulamayı kapatabilirsiniz; arka planda çalışır, telefon yeni
 | İşe varış | WhatsApp'tan "İşe vardım" gider. |
 | İşten çıkış | WhatsApp'tan "İşten çıktım" gider. |
 
+**Hafta sonu:** "Mesajları yalnızca hafta içi gönder" açıksa Cumartesi ve Pazar günü mesaj gitmez; Wi-Fi yine değişir.
+
+**Hızlı ayar kutucuğu:** Bildirim panelini aşağı çekin, kalem (düzenle) simgesine basın ve "Konum Wi-Fi" kutucuğunu
+panele sürükleyin. Kutucuğa dokununca takip açılır ya da kapanır (ör. izindeyken).
+
 **WhatsApp ve kilitli ekran:** Telefon kilitliyken hiçbir uygulama WhatsApp'ı açıp Gönder'e basamaz.
 Bu durumda mesaj bekletilir ve kilidi açtığınız anda kendiliğinden gider. Ayrıca bildirim gelir;
 dokunursanız hemen gider, "Gönderme" derseniz iptal olur. 2 saatten eski bekleyen mesaj gönderilmez.

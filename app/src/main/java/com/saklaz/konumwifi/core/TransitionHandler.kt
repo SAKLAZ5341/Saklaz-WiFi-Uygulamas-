@@ -32,7 +32,9 @@ object TransitionHandler {
         applyNetworkMode(context, settings, reason = place.name)
 
         val message = if (entering) place.arriveMessage else place.leaveMessage
-        if (message.isNotBlank()) {
+        if (message.isNotBlank() && settings.weekdaysOnly && isWeekend()) {
+            EventLog.add(context, "Hafta sonu olduğu için mesaj gönderilmedi")
+        } else if (message.isNotBlank()) {
             val key = "${place.id}_${if (entering) "in" else "out"}"
             val now = System.currentTimeMillis()
             if (now - settings.lastMessageTime(key) > MESSAGE_COOLDOWN_MS) {
@@ -42,6 +44,11 @@ object TransitionHandler {
                 EventLog.add(context, "Mesaj az önce gönderildiği için tekrar gönderilmedi")
             }
         }
+    }
+
+    private fun isWeekend(): Boolean {
+        val day = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_WEEK)
+        return day == java.util.Calendar.SATURDAY || day == java.util.Calendar.SUNDAY
     }
 
     /** Herhangi bir Wi-Fi yerinin içindeysek Wi-Fi modu, değilsek mobil veri modu. */

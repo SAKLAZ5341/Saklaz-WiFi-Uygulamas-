@@ -30,6 +30,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityMainBinding
     private lateinit var settings: Settings
+    /** Hızlı ayar kutucuğu takibi değiştirdiyse anahtarı dinleyiciyi tetiklemeden güncellemek için. */
+    private var syncingActive = false
 
     private val locationPermission =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { refresh() }
@@ -81,6 +83,7 @@ class MainActivity : AppCompatActivity() {
         b.contactName.setText(settings.contactName)
         b.contactPhone.setText(settings.contactPhone)
         b.autoSend.isChecked = settings.autoSend
+        b.weekdaysOnly.isChecked = settings.weekdaysOnly
         b.controlWifi.isChecked = settings.controlWifi
         b.controlData.isChecked = settings.controlMobileData
         settings.places.filter { it.id == Settings.HOME || it.id == Settings.WORK }.forEach { p ->
@@ -111,6 +114,7 @@ class MainActivity : AppCompatActivity() {
         settings.contactPhone = normalizePhone(b.contactPhone.text.toString())
         b.contactPhone.setText(settings.contactPhone)
         settings.autoSend = b.autoSend.isChecked
+        settings.weekdaysOnly = b.weekdaysOnly.isChecked
         settings.controlWifi = b.controlWifi.isChecked
         settings.controlMobileData = b.controlData.isChecked
         settings.places = settings.places.map {
@@ -164,6 +168,7 @@ class MainActivity : AppCompatActivity() {
             GeofenceHelper.registerAll(this) { _, msg -> runOnUiThread { toast(msg); refresh() } }
         }
         b.active.setOnCheckedChangeListener { _, _ ->
+            if (syncingActive) return@setOnCheckedChangeListener
             saveUi()
             GeofenceHelper.registerAll(this) { _, msg -> runOnUiThread { toast(msg); refresh() } }
         }
@@ -263,6 +268,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refresh() {
+        if (b.active.isChecked != settings.active) {
+            syncingActive = true
+            b.active.isChecked = settings.active
+            syncingActive = false
+        }
         val loc = GeofenceHelper.hasLocationPermission(this)
         val bg = GeofenceHelper.hasBackgroundPermission(this)
         val bat = isBatteryExempt()

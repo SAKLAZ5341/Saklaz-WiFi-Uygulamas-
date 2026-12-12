@@ -14,8 +14,8 @@ android {
         // uygulamalar Wi-Fi'yi kendisi açıp kapatamıyor (WifiManager.setWifiEnabled çalışmıyor).
         // Uygulama Play Store'a değil, doğrudan telefona kurulduğu için bu mümkün.
         targetSdk = 28
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     signingConfigs {
