@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.KonumWifi" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorPrimaryVariant">@color/brand_dark</item>
+        <item name="colorSecondary">@color/brand</item>
+    </style>
+</resources>

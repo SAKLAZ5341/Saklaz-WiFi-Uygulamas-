@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/active"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Takip açık"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/summary"
+            style="@style/Hint"
+            android:layout_marginTop="4dp" />
+
+        <!-- İzinler -->
+        <TextView style="@style/SectionTitle" android:text="1. Tek seferlik izinler" />
+
+        <LinearLayout style="@style/PermRow">
+            <TextView android:id="@+id/permLocationText" style="@style/PermText" android:text="Konum" />
+            <Button android:id="@+id/permLocation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="İzin ver" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PermRow">
+            <TextView android:id="@+id/permBackgroundText" style="@style/PermText" android:text="Konum: Her zaman" />
+            <Button android:id="@+id/permBackground" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="İzin ver" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PermRow">
+            <TextView android:id="@+id/permBatteryText" style="@style/PermText" android:text="Pil kısıtlaması yok" />
+            <Button android:id="@+id/permBattery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ayarla" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PermRow">
+            <TextView android:id="@+id/permAccessibilityText" style="@style/PermText" android:text="WhatsApp otomatik gönder (Erişilebilirlik)" />
+            <Button android:id="@+id/permAccessibility" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aç" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/PermRow">
+            <TextView android:id="@+id/permShizukuText" style="@style/PermText" android:text="Mobil veriyi kapatma (Shizuku, isteğe bağlı)" />
+            <Button android:id="@+id/permShizuku" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bağla" />
+        </LinearLayout>
+
+        <!-- Yerler -->
+        <include android:id="@+id/home" layout="@layout/section_place" />
+        <include android:id="@+id/work" layout="@layout/section_place" />
+
+        <!-- WhatsApp -->
+        <TextView style="@style/SectionTitle" android:text="WhatsApp mesajı kime gitsin" />
+
+        <EditText
+            android:id="@+id/contactName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ad (ör. Seda)"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/contactPhone"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Telefon (ör. 905xxxxxxxxx)"
+                android:importantForAutofill="no"
+                android:inputType="phone" />
+
+            <Button
+                android:id="@+id/pickContact"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rehber" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/autoSend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Gönder'e kendisi bassın (Erişilebilirlik açıksa)" />
+
+        <TextView
+            style="@style/Hint"
+            android:text="Telefon kilitliyken WhatsApp açılamaz. O zaman mesaj bekletilir ve kilidi açtığınızda kendiliğinden gider; ayrıca tek dokunuşla göndermek için bildirim gelir." />
+
+        <Button
+            android:id="@+id/testMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Deneme mesajı gönder" />
+
+        <!-- Ağ -->
+        <TextView style="@style/SectionTitle" android:text="Ağ ayarları" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/controlWifi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Wi-Fi'yi aç / kapat" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/controlData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mobil veriyi aç / kapat (Shizuku gerekir)" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/testWifiMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Wi-Fi modunu dene" />
+
+            <Button
+                android:id="@+id/testMobileMode"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="Mobil modu dene" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Kaydet ve takibi başlat"
+            android:textStyle="bold" />
+
+        <!-- Kayıt -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Son olaylar" />
+
+            <Button
+                android:id="@+id/clearLog"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Temizle" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

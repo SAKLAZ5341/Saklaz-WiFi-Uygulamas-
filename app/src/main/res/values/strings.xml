@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Konum Wi-Fi</string>
+    <string name="accessibility_label">Konum Wi-Fi: WhatsApp otomatik gönder</string>
+    <string name="accessibility_description">Bu hizmet yalnızca Konum Wi-Fi uygulamasının hazırladığı WhatsApp mesajında Gönder düğmesine basar. Başka hiçbir ekranı okumaz veya değiştirmez.</string>
+</resources>

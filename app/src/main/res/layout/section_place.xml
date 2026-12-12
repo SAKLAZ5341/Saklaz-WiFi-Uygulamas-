@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/title"
+        style="@style/SectionTitle"
+        android:text="Yer" />
+
+    <TextView
+        android:id="@+id/status"
+        style="@style/Hint"
+        android:text="Konum kaydedilmedi" />
+
+    <Button
+        android:id="@+id/saveLocation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Şu anki konumu kaydet" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Yarıçap (metre)" />
+
+        <EditText
+            android:id="@+id/radius"
+            android:layout_width="110dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:text="150" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/Hint"
+        android:text="En az 100 metre önerilir. Telefon konumu zaman zaman 50-100 metre sapabilir." />
+
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/wifiMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:checked="true"
+        android:text="Burada Wi-Fi kullan (mobil veri kapansın)" />
+
+    <EditText
+        android:id="@+id/arriveMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Varınca gönderilecek mesaj (boş = gönderme)"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences" />
+
+    <EditText
+        android:id="@+id/leaveMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Çıkınca gönderilecek mesaj (boş = gönderme)"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences" />
+</LinearLayout>
