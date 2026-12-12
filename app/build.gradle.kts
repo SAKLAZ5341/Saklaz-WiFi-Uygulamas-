@@ -14,8 +14,8 @@ android {
         // uygulamalar Wi-Fi'yi kendisi açıp kapatamıyor (WifiManager.setWifiEnabled çalışmıyor).
         // Uygulama Play Store'a değil, doğrudan telefona kurulduğu için bu mümkün.
         targetSdk = 28
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     signingConfigs {
@@ -27,6 +27,17 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // Telefona kurulacak asıl sürümün imzası (v1 + v2 + v3).
+        // Kişisel, Play Store dışı bir uygulama olduğu için anahtar bu özel depoda duruyor.
+        create("release") {
+            storeFile = file("signing/konumwifi.jks")
+            storePassword = "saklaz5341"
+            keyAlias = "konumwifi"
+            keyPassword = "saklaz5341"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
     }
 
     buildTypes {
@@ -35,7 +46,8 @@ android {
         }
         getByName("release") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

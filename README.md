@@ -85,7 +85,8 @@ yeni bir yer eklemek için `data/Settings.kt` içindeki `defaultPlaces()` yeterl
 
 ## Bilgisayarda derlemek
 
-Android Studio ile klasörü açıp **Build > Build APK(s)** ya da komut satırında `./gradlew assembleDebug`.
-APK: `app/build/outputs/apk/debug/app-debug.apk`
+Komut satırında `./gradlew assembleRelease`.
+APK: `app/build/outputs/apk/release/app-release.apk`
 
-`app/debug.keystore` bilerek depoda: her derleme aynı imzayla çıkar, yeni sürüm eskisini silmeden üzerine kurulur.
+İmza anahtarı (`app/signing/konumwifi.jks`) bilerek bu özel depoda: her derleme aynı imzayla çıkar,
+yeni sürüm eskisini silmeden üzerine kurulur. Depoyu herkese açık yaparsanız önce bu anahtarı kaldırın.
